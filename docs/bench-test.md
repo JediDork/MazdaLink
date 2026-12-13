@@ -1,0 +1,4 @@
+# Bench acceptance
+Use USB power only. No vehicle wiring. Build and upload esp32dev, open serial at 115200, join MazdaLink using printed password, browse 192.168.4.1. Run simulated diagnostics; expect code 23 and 2000 RPM. Export CSV; simulated flag true for demo samples.
+For physical FEN bench testing, use a 1k series resistor from GPIO18 to GPIO25 and common ground; GPIO18 is not driven by production firmware. Use separate test firmware or an external 3.3V signal generator, never a vehicle signal. Active high pulses 1200,1200,400,400,400 ms; gaps 400,1600,400,400 ms; idle at least 3000 ms. Repeat code; expect candidate true and last code 23. Verify overflow counts and CSV. The 3000 ms boundary threshold is provisional.
+Vehicle gates: verify ECU pin labels, voltage and polarity, protected input circuit, K-line physical interface and fail-safe TX gate. Serial transport and actual ECU validation remain pending. No vehicle readiness claim.
