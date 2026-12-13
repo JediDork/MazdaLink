@@ -1,21 +1,12 @@
 # MazdaLink
 
-Open-source Wi-Fi diagnostics and telemetry for legacy Mazda ECUs, targeting ESP8266 and ESP32.
+ESP32-only open-source Wi-Fi diagnostics for legacy Mazda ECUs. Target: ESP32-WROOM-32 DevKit.
 
 ## Status
-Experimental foundation; no ECU compatibility has been validated. Do not connect GPIO directly to vehicle wiring. Use protected automotive interfaces and conduct initial tests with engine stopped.
-
-## Goals
-- Decode legacy FEN fault pulses.
-- Detect supported protocols using passive capture first, then explicitly enabled, documented read-only probes.
-- Investigate MEN and proprietary K-Line live data.
-- Serve an offline dashboard and export raw captures.
+Bench-only experimental framework. No ECU compatibility validated; vehicle I/O disabled. Never connect raw vehicle signals to GPIO.
 
 ## Build
-Install PlatformIO and run `pio run` from the repository root once the firmware foundation is present.
+`pio run -e esp32dev`
 
-## Contributing
-Submit anonymized captures with ECU part number, market, engine, pin labels and measurement setup. Never include VIN or credentials. Document sources and licenses for protocol implementations.
-
-## Roadmap
-Protected hardware, pulse capture, validated protocol drivers, telemetry dashboard, hardware testing and public release.
+## Goals
+FEN decoding, passive capture, validated read-only serial probes, adaptive telemetry and offline dashboard. See docs/protocol-evidence.md and docs/hardware.md.
