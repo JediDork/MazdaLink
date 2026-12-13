@@ -1,5 +1,6 @@
 #include <cassert>
 #include "Detection.h"
+#include "FenStream.h"
 #include "Telemetry.h"
 #include "FenDecoder.h"
 #include "Capture.h"
@@ -14,4 +15,5 @@ int main(){
  assert(!d.observeSupportedPids(frame,10,false));assert(d.observeSupportedPids(frame,10,true));assert(!d.serialCandidate());assert(d.observeSupportedPids(frame,10,true));assert(d.serialCandidate());frame[9]^=1;assert(!d.observeSupportedPids(frame,10,true));assert(!d.serialCandidate());
  IsoHandshake h;uint8_t k;assert(h.feed(0x55)&&h.feed(0x08)&&h.feed(0x08)&&h.complement(k)&&k==0xf7&&h.feed(0xcc)&&h.complete());
  Telemetry t;assert(!t.get(0x0c,0,100,v));assert(t.update(0x0c,p,2,10));assert(t.get(0x0c,20,100,v)&&v==2000);assert(!t.get(0x0c,111,100,v));
+ FenStream stream;stream.edge(false,0);stream.edge(true,100000);stream.edge(false,1300000);stream.edge(true,1700000);stream.edge(false,2900000);stream.edge(true,4500000);stream.edge(false,4900000);stream.edge(true,5300000);stream.edge(false,5700000);stream.edge(true,6100000);stream.edge(false,6500000);assert(stream.tick(9499999)==-1);assert(stream.tick(9500000)==23);assert(stream.tick(10000000)==-1);
 }
