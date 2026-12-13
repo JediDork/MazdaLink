@@ -9,4 +9,5 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install platformio
-      - run: pio run
+      - run: g++ -std=c++11 -Wall -Wextra -Iinclude tests/framework_test.cpp -o /tmp/framework_test && /tmp/framework_test
+      - run: pio run -e esp32dev
