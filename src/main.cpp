@@ -4,6 +4,8 @@
 #include "FenDecoder.h"
 #include "StandardPid.h"
 #include "Capture.h"
+#include "Detection.h"
+#include "Telemetry.h"
 WebServer server(80);
 Capture<32> capture;
 void setup(){
@@ -20,6 +22,18 @@ void setup(){
   capture.append({micros(),uint32_t(rpm),0,0});
   String s=String("{\"simulated\":true,\"fault_code\":")+f.finish()+",\"rpm\":"+String(rpm,0)+",\"capture_count\":"+capture.size()+"}";
   server.send(200,"application/json",s);
+ });
+ server.on("/api/detection-demo",[](){
+ Detection d;d.observeFen(23);d.observeFen(23);
+ uint8_t frame[]={0x48,0x6b,0x10,0x41,0,0x80,0,0,0,0};frame[9]=isoChecksum(frame,9);
+ d.observeSupportedPids(frame,10,true);d.observeSupportedPids(frame,10,true);
+ String s=String("{\"simulated\":true,\"fen_candidate\":")+(d.fenCandidate()?"true":"false")+",\"iso9141_candidate\":"+(d.serialCandidate()?"true":"false")+"}";
+ server.send(200,"application/json",s);
+ });
+ server.on("/api/capture.csv",[](){
+ String s="timestamp_us,channel,kind,value,simulated\n";CaptureEvent e;
+ for(size_t i=0;capture.get(i,e);++i){s+=String(e.timestampUs)+","+String(e.channel)+","+String(e.kind)+","+String(e.value)+",true\n";}
+ server.send(200,"text/csv",s);
  });
  server.begin();
 }
